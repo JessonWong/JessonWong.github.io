@@ -1,0 +1,15 @@
+@{% if paper.doi %}article{% elsif paper.short_venue %}inproceedings{% else %}misc{% endif %}{% raw %}{{% endraw %}{{ paper.key }},
+  title = {% raw %}{{{% endraw %}{{ paper.title | escape }}}},
+  author = { {{- paper.authors | remove: '**' | replace: ', ', ' and ' | escape -}} },
+  year = { {{- paper.date | date: '%Y' -}} },{% if paper.doi %}
+  journal = { {{- paper.venue -}} },
+  volume = { {{- paper.volume -}} },
+  number = { {{- paper.issue -}} },{% if paper.pages %}
+  pages = { {{- paper.pages -}} },{% endif %}
+  doi = { {{- paper.doi -}} }{% elsif paper.short_venue %}
+  booktitle = { {{- paper.venue -}} },
+  url = { {{- paper.paperurl -}} }{% else %}
+  archivePrefix = {arXiv},
+  eprint = { {{- paper.arxiv -}} },
+  url = {https://arxiv.org/abs/{{ paper.arxiv }}}{% endif %}
+}

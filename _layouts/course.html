@@ -1,0 +1,10 @@
+---
+layout: profile
+---
+<article class="detail">
+  <a class="back" href="{{ '/teaching/' | relative_url }}">← All teaching</a>
+  <h1>{{ page.title }}</h1>
+  <p class="venue">{{ page.term }} · {{ page.level }}</p>
+  <p class="muted">{{ page.type }} · {{ page.venue }}</p>
+  {{ content }}
+</article>

@@ -1,13 +1,11 @@
 ---
-title: "Teaching Assistant"
-collection: teaching
-type: "Data Structure"
+title: Data Structure
+type: Teaching Assistant
+level: Undergraduate
 permalink: /teaching/2024-fall-data-structure
-venue: "Wuhan University, School of Computer Science"
+venue: Wuhan University, School of Computer Science
 date: 2024-09-01
-location: "Wuhan, China"
+term: Fall 2024
 ---
 
-Teaching assistant for the undergraduate Data Structure course (Fall 2024 – Jan. 2025).
-Responsibilities included leading discussion sections, holding office hours, preparing and grading
-assignments, and helping students debug their implementations.
+I led discussion sections, held office hours and helped students debug their implementations. I also prepared and graded assignments through January 2025.

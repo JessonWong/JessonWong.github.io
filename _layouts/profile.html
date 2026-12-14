@@ -1,0 +1,65 @@
+---
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% capture title %}{% if page.url == '/' %}Jesson (Zhixian) Wang | AI Safety at USC{% else %}{{ page.title }} | {{ site.name }}{% endif %}{% endcapture %}
+  {% assign description = page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | escape %}
+  <title>{{ title | escape }}</title>
+  <meta name="description" content="{{ description }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:type" content="{% if page.collection == 'publications' %}article{% else %}website{% endif %}">
+  <meta property="og:title" content="{{ title | escape }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ '/images/jesson-wang.webp' | absolute_url }}">
+  <meta name="twitter:card" content="summary">
+  {% if page.collection == 'publications' %}
+    <meta name="citation_title" content="{{ page.title | escape }}">
+    {% assign authors = page.authors | remove: '**' | split: ', ' %}
+    {% for author in authors %}<meta name="citation_author" content="{{ author | escape }}">{% endfor %}
+    <meta name="citation_publication_date" content="{{ page.date | date: '%Y' }}">
+    {% if page.arxiv %}<meta name="citation_pdf_url" content="https://arxiv.org/pdf/{{ page.arxiv }}">{% endif %}
+    {% if page.doi %}<meta name="citation_doi" content="{{ page.doi }}">{% endif %}
+  {% endif %}
+  <link rel="icon" href="{{ '/images/jw.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ '/images/apple-touch-icon-180x180.png' | relative_url }}">
+  <link rel="manifest" href="{{ '/images/manifest.json' | relative_url }}">
+  <link rel="preload" href="{{ '/assets/fonts/inter.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/source-serif-4.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/profile.css' | relative_url }}">
+  <script>
+    try {
+      const theme = localStorage.getItem('theme');
+      if (theme) document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <script defer src="{{ '/assets/js/profile.js' | relative_url }}"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="wrap">
+      <a href="{{ '/' | relative_url }}" class="monogram" aria-label="{{ site.name }} home"><img src="{{ '/images/jw.svg' | relative_url }}" width="52" height="38" alt=""></a>
+      <nav aria-label="Main">
+        {% for item in site.data.navigation.main %}
+          <a href="{{ item.url | relative_url }}"{% if item.url == page.url %} aria-current="page"{% elsif item.collection and item.collection == page.collection %} aria-current="location"{% endif %}>{{ item.title }}</a>
+        {% endfor %}
+      </nav>
+      <button id="theme" hidden aria-label="Dark mode" aria-pressed="false">
+        {% include icon.html name="moon" %}
+        {% include icon.html name="sun" %}
+      </button>
+    </div>
+  </header>
+  <main id="main" class="wrap">{{ content }}</main>
+  <footer class="wrap site-footer">
+    <span>© {{ site.time | date: '%Y' }} {{ site.name }}</span>
+    <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+    <a href="{{ '/sitemap/' | relative_url }}">Sitemap</a>
+    <a href="#top">Back to top {% include icon.html name="up" %}</a>
+  </footer>
+</body>
+</html>

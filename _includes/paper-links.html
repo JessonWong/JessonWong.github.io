@@ -1,0 +1,19 @@
+<div class="resources">
+  {% if paper.arxiv %}
+    <a href="https://arxiv.org/pdf/{{ paper.arxiv }}">{% include icon.html name="file" %} PDF</a>
+    <a href="https://arxiv.org/abs/{{ paper.arxiv }}">arXiv {% include icon.html name="external" %}</a>
+  {% endif %}
+  {% if paper.paperurl %}
+    <a href="{{ paper.paperurl }}">{% if paper.arxiv %}OpenReview{% else %}Publisher{% endif %} {% include icon.html name="external" %}</a>
+  {% endif %}
+  {% if paper.code %}
+    <a href="{{ paper.code }}">{% include icon.html name="github" %} Code</a>
+  {% endif %}
+  <details class="citation">
+    <summary>BibTeX</summary>
+    <div>
+      <pre><code>{% include bibtex.html %}</code></pre>
+      <button type="button" aria-live="polite" hidden>Copy BibTeX</button>
+    </div>
+  </details>
+</div>

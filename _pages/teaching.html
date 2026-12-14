@@ -1,12 +1,15 @@
 ---
-layout: archive
-title: "Teaching"
+layout: profile
+title: Teaching
 permalink: /teaching/
-author_profile: true
+description: Teaching experience at the University of Southern California and Wuhan University.
 ---
-
-{% include base_path %}
-
-{% for post in site.teaching reversed %}
-  {% include archive-single.html %}
+<h1>Teaching</h1>
+{% for course in site.teaching reversed %}
+  <article class="course">
+    <p class="venue">{{ course.term }} · {{ course.level }}</p>
+    <h2><a href="{{ course.url | relative_url }}">{{ course.title }}</a></h2>
+    <p class="muted">{{ course.type }} · {{ course.venue }}</p>
+    {{ course.content | markdownify }}
+  </article>
 {% endfor %}

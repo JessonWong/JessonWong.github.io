@@ -11,7 +11,7 @@ locale                   : "en-US"
 title                    : "Jesson Wang"
 title_separator          : "-"
 name                     : &name "Jesson Wang"
-description              : &description "Personal website of Jesson (Zhixian) Wang, an MSCS student at USC working on AI safety and trustworthy machine learning."
+description              : &description "Jesson (Zhixian) Wang is a computer science master’s student at USC studying language model safety, alignment and interpretability."
 url                      : https://jessonwong.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "JessonWong/JessonWong.github.io"
@@ -32,7 +32,7 @@ author:
 
   # Academic websites
   arxiv            : # URL - Update with the correct link to your profile
-  googlescholar    : "https://scholar.google.com.hk/citations?user=MGAq7hsAAAAJ&hl=zh-CN"
+  googlescholar    : "https://scholar.google.com/citations?user=MGAq7hsAAAAJ&hl=en"
   impactstory      : # URL
   orcid            : #"http://orcid.org/yourorcidurl"
   pubmed           : #"https://www.ncbi.nlm.nih.gov/pubmed/?term=john+snow"
@@ -145,8 +145,18 @@ analytics:
 include:
   - .htaccess
   - _pages
-  - files
 exclude:
+  # Skip the sample PDFs and unused AcademicPages archives in the published site.
+  - files/paper1.pdf
+  - files/paper2.pdf
+  - files/paper3.pdf
+  - _pages/category-archive.html
+  - _pages/collection-archive.html
+  - _pages/page-archive.html
+  - _pages/portfolio.html
+  - _pages/tag-archive.html
+  - _pages/talks.html
+  - _pages/year-archive.html
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache
@@ -238,19 +248,13 @@ defaults:
       path: ""
       type: teaching
     values:
-      layout: single
-      author_profile: true
-      share: true
-      comments: true
+      layout: course
   # _publications
   - scope:
       path: ""
       type: publications
     values:
-      layout: single
-      author_profile: true
-      share: true
-      comments: true
+      layout: paper
   # _portfolio
   - scope:
       path: ""
