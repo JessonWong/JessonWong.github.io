@@ -6,7 +6,14 @@ date: 2026-10-19
 venue: arXiv preprint
 arxiv: "2610.25611"
 key: wang2026safety
-figure: offset
+figure:
+  file: offset
+  width: 1484
+  height: 472
+  label: Figure 2
+  source: https://arxiv.org/pdf/2610.25611v1#page=3
+  alt: "A change from refusal to compliance on benign instructions carries over to harmful requests after fine-tuning."
+equal_contributors: 2
 featured: true
 excerpt: "Teaching a model to answer harmless questions it initially refuses can also make it more likely to answer harmful ones."
 ---

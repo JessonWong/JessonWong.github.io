@@ -6,7 +6,14 @@ date: 2026-09-29
 venue: arXiv preprint
 arxiv: "2609.36956"
 key: wang2026controlled
-figure: decoding
+figure:
+  file: decoding
+  width: 1564
+  height: 956
+  label: Figure 2
+  source: https://arxiv.org/pdf/2609.36956v2#page=5
+  alt: "Across GLM-5 and Qwen3-32B, most tokens show little change in their probability distributions, with large shifts at a few positions."
+equal_contributors: 2
 featured: true
 excerpt: "We found that a few decisions during generation can change whether a model refuses a request, even when the API returns only text."
 ---

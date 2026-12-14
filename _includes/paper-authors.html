@@ -1,0 +1,4 @@
+{%- assign names = paper.authors | markdownify | strip | remove: '<p>' | remove: '</p>' | split: ', ' -%}
+{%- for name in names -%}
+  {{ name }}{% if paper.equal_contributors and forloop.index <= paper.equal_contributors %}<sup title="Equal contribution">*</sup>{% endif %}{% unless forloop.last %}, {% endunless %}
+{%- endfor -%}

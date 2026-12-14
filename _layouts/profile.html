@@ -55,6 +55,19 @@
     </div>
   </header>
   <main id="main" class="wrap">{{ content }}</main>
+  {% if page.url == '/' or page.url == '/publications/' or page.collection == 'publications' %}
+    <dialog id="figure-viewer" aria-labelledby="figure-title">
+      <form method="dialog">
+        <strong id="figure-title"></strong>
+        <button autofocus aria-label="Close figure">×</button>
+      </form>
+      <a class="full-image"></a>
+      <div class="figure-info">
+        <a class="source-link">View source {% include icon.html name="external" %}</a>
+        <a class="original-link">Full resolution {% include icon.html name="external" %}</a>
+      </div>
+    </dialog>
+  {% endif %}
   <footer class="wrap site-footer">
     <span>© {{ site.time | date: '%Y' }} {{ site.name }}</span>
     <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>

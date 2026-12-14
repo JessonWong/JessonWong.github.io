@@ -31,6 +31,7 @@ redirect_from:
   {% for paper in site.publications reversed %}
     {% if paper.featured %}{% include publication.html %}{% endif %}
   {% endfor %}
+  <p class="contribution-note">* Equal contribution</p>
 </section>
 
 <section class="news" aria-labelledby="news">

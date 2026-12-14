@@ -104,8 +104,49 @@ body:has(#theme[aria-pressed="true"]) .monogram { filter: brightness(1.9) satura
 .section-head a, .back { font-size: .92rem; font-weight: 530 }
 .section-head a svg { width: 1.12em }
 .paper { padding: 1.7rem 0; border-top: 1px solid var(--line) }
-.illustrated { display: grid; grid-template-columns: 21% minmax(0, 1fr); column-gap: 1.9rem; align-items: start }
-.illustrated img { border-radius: .55rem; width: 100%; height: auto; margin-top: .35rem }
+.illustrated { display: grid; grid-template-columns: 26% minmax(0, 1fr); column-gap: 1.8rem; align-items: start }
+.paper-figure { margin: .35rem 0 0; text-align: center }
+.figure-link { display: block; cursor: zoom-in }
+.figure-link:hover { text-decoration: none }
+.figure-link img, .full-image img {
+  display: block;
+  background: #fff;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.figure-link img { padding: .42rem; border: 1px solid var(--line); border-radius: .5rem }
+.illustrated img { aspect-ratio: 1.8 }
+.figure-link span, .figure-info a { display: inline-flex; align-items: center; gap: .3rem }
+.figure-link span { color: var(--quiet); font-size: .8rem; margin-top: .4rem }
+.figure-link:hover img, .figure-link:focus-visible img { border-color: var(--blue) }
+.figure-link:hover span, .figure-link:focus-visible span { color: var(--blue) }
+.figure-link .icon, .figure-info .icon { width: 1.12em; height: 1.12em }
+.detail .paper-figure { margin-top: 1.5rem }
+.detail .figure-link img { padding: .8rem; max-height: 31rem }
+figcaption { font-size: .9rem; text-align: left; margin-top: .6rem; color: var(--quiet) }
+.cv .contribution-note { margin-top: .65rem }
+.contribution-note { font-size: .85rem; color: var(--quiet) }
+.authors small { display: block; color: var(--quiet) }
+.authors sup, .entry sup { color: var(--blue); line-height: 0; font-weight: 650 }
+html:has(#figure-viewer[open]) { overflow: hidden }
+#figure-viewer {
+  width: min(94vw, 70rem);
+  max-width: none;
+  border: 0;
+  padding: 0;
+  border-radius: .8rem;
+  background: var(--paper);
+  color: var(--text);
+}
+#figure-viewer::backdrop { background: rgba(8, 17, 31, .74) }
+#figure-viewer form, .figure-info { display: flex; align-items: center; justify-content: space-between; padding: .5rem 1rem }
+#figure-viewer button { font-size: 1.65rem; line-height: 1; width: 2.5rem; height: 2.5rem; border-radius: 50% }
+#figure-viewer button:hover { background: var(--tint) }
+.full-image { display: block; background: white; padding: .65rem }
+.full-image img { max-height: 65vh; max-height: 65dvh; width: auto; max-width: 100%; margin: auto }
+.figure-info { font-size: .86rem; flex-wrap: wrap }
+.figure-info a { min-height: 2.4rem }
 .venue { font-weight: 600; color: var(--blue); font-size: .84rem; letter-spacing: .005em }
 .venue span { margin: 0 .14rem }
 .paper h3 { margin: .26rem 0 .3rem }
@@ -171,7 +212,10 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; font: .83rem/1.55 monospac
   .bio, .contacts { grid-column: 1 / -1 }
   .contacts { gap: .1rem 1.1rem; margin-top: 0; font-size: .87rem }
   .illustrated { grid-template-columns: 1fr }
-  .illustrated img { display: none }
+  .illustrated .paper-figure { margin: 0 auto .65rem; width: min(100%, 26rem) }
+  .illustrated img { aspect-ratio: auto; max-height: 13rem }
+  .figure-link span { margin-top: .2rem }
+  .figure-info { padding: .32rem .8rem; font-size: .81rem }
   .section-head a { font-size: .85rem }
   .paper { padding-block: 1.4rem }
   .news li { grid-template-columns: 4.7rem 1fr }
@@ -209,7 +253,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; font: .83rem/1.55 monospac
   .cv .page-head { margin-bottom: 4pt }
   .cv h1 { font-size: 23pt }
   .cv-contact { margin-bottom: 6pt; font-size: 9pt; gap: 14pt }
-  .cv h2 { font-size: 14pt; margin: 8pt 0 3pt; padding-bottom: 2pt; color: #2159b6 }
+  .cv h2 { break-after: avoid; font-size: 14pt; margin: 8pt 0 3pt; padding-bottom: 2pt; color: #2159b6 }
   .entry { margin-top: 5.6pt }
   .entry h3 { font-size: 9.7pt; flex-direction: row; gap: 9pt; letter-spacing: -.015em }
   .entry h3 a { color: var(--ink) }

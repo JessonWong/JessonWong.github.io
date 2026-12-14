@@ -1,11 +1,9 @@
 <article class="paper{% if paper.figure %} illustrated{% endif %}">
-  {% if paper.figure %}
-    <img loading="lazy" width="200" height="140" src="{{ '/images/' | append: paper.figure | append: '.svg' | relative_url }}" alt="">
-  {% endif %}
+  {% if paper.figure %}{% include paper-figure.html preview=true %}{% endif %}
   <div>
     <p class="venue">{{ paper.short_venue | default: paper.venue }} <span>·</span> {{ paper.date | date: '%Y' }}</p>
     <h3><a href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a></h3>
-    <div class="authors">{{ paper.authors | markdownify }}</div>
+    <div class="authors">{% include paper-authors.html %}</div>
     <p class="takeaway">{{ paper.excerpt }}</p>
     {% include paper-links.html %}
   </div>

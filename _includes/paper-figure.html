@@ -1,0 +1,17 @@
+{% assign fig = paper.figure %}
+{% assign figure_path = '/images/papers/' | append: fig.file %}
+<figure class="paper-figure">
+  <a href="{{ figure_path | append: '.webp' | relative_url }}" class="figure-link"
+     aria-label="Enlarge {{ fig.label | escape }} from {{ paper.title | escape }}"
+     data-label="{{ fig.label | escape }}" data-source="{{ fig.source | escape }}">
+    <img loading="lazy" width="{{ fig.width }}" height="{{ fig.height }}"
+         src="{{ figure_path | relative_url }}{% if include.preview %}-small{% endif %}.webp" alt="{{ fig.alt | escape }}">
+    <span>{% include icon.html name="expand" %} View figure</span>
+  </a>
+  {% unless include.preview %}
+    <figcaption>
+      <a href="{{ fig.source | escape }}">{{ fig.label }}{% if fig.credit %} by {{ fig.credit }}{% endif %}</a>
+      · {{ fig.alt | escape }}
+    </figcaption>
+  {% endunless %}
+</figure>

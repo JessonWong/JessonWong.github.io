@@ -5,9 +5,11 @@ layout: profile
 <article class="detail">
   <a class="back" href="{{ '/publications/' | relative_url }}">← All publications</a>
   <h1>{{ paper.title | escape }}</h1>
-  <div class="authors">{{ paper.authors | markdownify }}</div>
+  <div class="authors">{% include paper-authors.html %}
+    {% if paper.equal_contributors %}<small>* Equal contribution</small>{% endif %}</div>
   <p class="venue">{{ paper.venue }} · {{ paper.date | date: '%Y' }}</p>
   {% include paper-links.html %}
+  {% if paper.figure %}{% include paper-figure.html %}{% endif %}
   <h2>{% if paper.doi %}Abstract{% else %}Overview{% endif %}</h2>
   {{ content }}
 </article>

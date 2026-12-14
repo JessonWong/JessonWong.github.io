@@ -5,6 +5,7 @@ level: Graduate
 permalink: /teaching/2026-fall-csci-566
 venue: University of Southern California
 date: 2026-09-01
+period: Sep – Dec 2026
 term: Fall 2026
 ---
 

@@ -33,3 +33,24 @@ if (navigator.clipboard) {
     });
   });
 }
+
+const viewer = document.querySelector('#figure-viewer');
+if (viewer?.showModal) {
+  document.querySelectorAll('.figure-link').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      viewer.querySelector('#figure-title').textContent = link.dataset.label;
+      viewer.querySelector('.source-link').href = link.dataset.source;
+      viewer.querySelectorAll('.full-image, .original-link').forEach(a => { a.href = link.href; });
+      const image = new Image();
+      image.alt = link.querySelector('img').alt;
+      image.src = link.href;
+      viewer.querySelector('.full-image').replaceChildren(image);
+      viewer.showModal();
+    });
+  });
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
+}
